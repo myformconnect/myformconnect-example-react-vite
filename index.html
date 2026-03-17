@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MyFormConnect — myformconnect-example-react-vite</title>
+    <meta name="description" content="Two working examples (Contact + Lead) posting to MyFormConnect." />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <h1>MyFormConnect — React (Vite, Node 24 LTS) demo</h1>
+          <p>
+            Two example forms that POST to <code>https://myformconnect.io/f/&lt;FORM_UUID&gt;</code>.
+            Copy your Form UUIDs from the MyFormConnect dashboard and replace the placeholders.
+          </p>
+        </div>
+        <nav class="links">
+          <a class="pill" href="https://myformconnect.io/" target="_blank" rel="noreferrer">Home</a>
+          <a class="pill" href="https://myformconnect.io/docs" target="_blank" rel="noreferrer">Docs</a>
+          <a class="pill" href="https://myformconnect.io/docs/getting-started" target="_blank" rel="noreferrer">Getting started</a>
+          <a class="pill primary" href="https://myformconnect.io/users/sign_up" target="_blank" rel="noreferrer">Create free account</a>
+        </nav>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Contact Us form</h2>
+          <p>Simple contact form with the most common fields.</p>
+          <div class="note">
+            Form action is the only integration you need:
+            <code>https://myformconnect.io/f/&lt;FORM_UUID&gt;</code>
+            (see <a href="https://myformconnect.io/docs/getting-started" target="_blank" rel="noreferrer">docs</a>).
+          </div>
+
+          <!-- MyFormConnect form POST target (replace placeholder UUID) -->
+          <form data-mfc-form method="POST" action="https://myformconnect.io/f/YOUR_CONTACT_FORM_UUID">
+            <div class="row">
+              <div>
+                <label for="c_name">Full name</label>
+                <input id="c_name" name="name" autocomplete="name" required placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label for="c_email">Email</label>
+                <input id="c_email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="c_phone">Phone (optional)</label>
+                <input id="c_phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 123-4567" />
+              </div>
+              <div>
+                <label for="c_subject">Subject</label>
+                <input id="c_subject" name="subject" required placeholder="How can we help?" />
+              </div>
+            </div>
+            <div>
+              <label for="c_message">Message</label>
+              <textarea id="c_message" name="message" required placeholder="Write your message…"></textarea>
+            </div>
+            <div class="actions">
+              <button type="submit">Send message</button>
+              <button class="secondary" type="reset">Reset</button>
+              <span class="status" data-status></span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card">
+          <h2>Lead / Inquiry form</h2>
+          <p>A slightly richer lead form for sales or inbound inquiries.</p>
+          <div class="note">
+            Tip: for localhost testing, enable “Allow Local Development” in your Form Settings.
+          </div>
+
+          <!-- MyFormConnect form POST target (replace placeholder UUID) -->
+          <form data-mfc-form method="POST" action="https://myformconnect.io/f/YOUR_LEAD_FORM_UUID">
+            <div>
+              <label for="l_company">Company</label>
+              <input id="l_company" name="company" autocomplete="organization" required placeholder="Acme Inc." />
+            </div>
+            <div class="row">
+              <div>
+                <label for="l_name">Contact name</label>
+                <input id="l_name" name="name" autocomplete="name" required placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label for="l_email">Work email</label>
+                <input id="l_email" name="email" type="email" autocomplete="email" required placeholder="jane@acme.com" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="l_budget">Budget</label>
+                <select id="l_budget" name="budget" required>
+                  <option value="" selected disabled>Select</option>
+                  <option value="under-1000">Under $1,000</option>
+                  <option value="1000-5000">$1,000–$5,000</option>
+                  <option value="5000-20000">$5,000–$20,000</option>
+                  <option value="20000-plus">$20,000+</option>
+                </select>
+              </div>
+              <div>
+                <label for="l_source">How did you hear about us?</label>
+                <select id="l_source" name="source">
+                  <option value="" selected disabled>Select (optional)</option>
+                  <option value="google">Google</option>
+                  <option value="referral">Referral</option>
+                  <option value="social">Social</option>
+                  <option value="email">Email</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="l_details">Project details</label>
+              <textarea id="l_details" name="details" required placeholder="Tell us what you need…"></textarea>
+            </div>
+            <div class="actions">
+              <button type="submit">Submit inquiry</button>
+              <button class="secondary" type="reset">Reset</button>
+              <span class="status" data-status></span>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+      <footer>
+        Built for learning and quick integration. Replace UUID placeholders and ship.
+      </footer>
+    </div>
+
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>
