@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Avatar placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d8bff"/>
+      <stop offset="1" stop-color="#35d0ba"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="160" r="160" fill="url(#bg)"/>
+  <circle cx="160" cy="160" r="160" fill="url(#hi)"/>
+  <circle cx="160" cy="132" r="48" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M72 296c0-44 40-72 88-72s88 28 88 72v8H72z" fill="#ffffff" fill-opacity="0.95"/>
+</svg>

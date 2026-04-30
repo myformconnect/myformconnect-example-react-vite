@@ -7,6 +7,19 @@ const appDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(appDir, 'dist');
 const repoRoot = path.resolve(appDir, '..');
 
+// Files at repo root that should NEVER be removed when publishing.
+const PRESERVE = new Set([
+  '.git',
+  '.gitignore',
+  '.nvmrc',
+  'app',
+  'README.md',
+  'CNAME',
+  '.github',
+  '.cursor',
+  'LICENSE',
+]);
+
 async function exists(p) {
   try {
     await fs.access(p);
@@ -16,9 +29,11 @@ async function exists(p) {
   }
 }
 
-async function rmIfExists(p) {
-  if (await exists(p)) {
-    await fs.rm(p, { recursive: true, force: true });
+async function clean(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (PRESERVE.has(entry.name)) continue;
+    await fs.rm(path.join(dir, entry.name), { recursive: true, force: true });
   }
 }
 
@@ -41,11 +56,13 @@ async function main() {
     throw new Error('dist/ not found. Run `npm run build` first.');
   }
 
-  // Publish built assets to repo root for GitHub Pages (gh-pages branch serves from root).
-  await rmIfExists(path.join(repoRoot, 'assets'));
-  await rmIfExists(path.join(repoRoot, 'index.html'));
-
+  await clean(repoRoot);
   await copyDir(distDir, repoRoot);
+
+  // GitHub Pages serves the gh-pages branch. A .nojekyll file disables Jekyll
+  // so files/folders starting with `_` are served correctly.
+  await fs.writeFile(path.join(repoRoot, '.nojekyll'), '');
+
   console.log('Published app/dist -> repo root');
 }
 
@@ -53,4 +70,3 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
-

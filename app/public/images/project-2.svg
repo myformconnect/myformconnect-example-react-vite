@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="b2" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#181f3a"/>
+      <stop offset="1" stop-color="#0c1126"/>
+    </linearGradient>
+    <linearGradient id="a2" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#35d0ba"/>
+      <stop offset="1" stop-color="#6d8bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#b2)"/>
+  <g transform="translate(120,80)">
+    <rect width="200" height="120" rx="16" fill="url(#a2)"/>
+    <rect x="0" y="140" width="200" height="120" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)"/>
+    <rect x="220" y="0" width="200" height="120" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)"/>
+    <rect x="220" y="140" width="200" height="120" rx="16" fill="url(#a2)" opacity="0.85"/>
+    <rect x="440" y="0" width="120" height="260" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)"/>
+  </g>
+  <g transform="translate(120,360)" fill="rgba(255,255,255,0.18)">
+    <rect width="80" height="10" rx="5"/>
+    <rect x="100" width="60" height="10" rx="5"/>
+    <rect x="180" width="100" height="10" rx="5"/>
+    <rect x="300" width="40" height="10" rx="5"/>
+  </g>
+</svg>
