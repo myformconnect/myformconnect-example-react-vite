@@ -1,5 +1,9 @@
 # Developer Portfolio Template
 
+<div align="center">
+  <img src="./template-preview.png" alt="Portfolio template preview — light and dark sections" width="920" style="max-width: 100%; height: auto;" />
+</div>
+
 A modern, production-ready **personal portfolio** for developers, built with **React + Vite + TypeScript** and powered by [**MyFormConnect**](https://myformconnect.io/?utm_source=github&utm_medium=readme&utm_campaign=portfolio-template&utm_content=intro) for the contact form (no backend needed).
 
 - Polished hero, about, skills, projects, and contact sections
@@ -220,7 +224,7 @@ npm run deploy             # build + publish:ghpages in one shot
 
 The publish script:
 
-- Preserves `app/`, `README.md`, `.git`, `.gitignore`, `.nvmrc`, `.github/`, `LICENSE`, and `CNAME` (if present) at the repo root.
+- Preserves `app/`, `README.md`, `template-preview.png`, `.git`, `.gitignore`, `.nvmrc`, `.github/`, `LICENSE`, and `CNAME` (if present) at the repo root.
 - Replaces everything else with the new build.
 - Auto-creates a `.nojekyll` file at the repo root — this tells GitHub Pages to skip Jekyll processing so files starting with `_` (Vite's chunk naming) are served correctly.
 
@@ -308,6 +312,7 @@ The publish script preserves `CNAME` between deploys, so you only need to set it
 ```
 .
 ├── README.md                    ← you are here
+├── template-preview.png         ← README preview image
 ├── .nvmrc                       ← Node version pin
 └── app/                         ← Vite + React + TS source
     ├── index.html               ← page shell, meta, theme bootstrap

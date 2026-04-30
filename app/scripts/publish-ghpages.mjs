@@ -15,6 +15,7 @@ const PRESERVE = new Set([
   'app',
   'README.md',
   'CNAME',
+  'template-preview.png',
   '.github',
   '.cursor',
   'LICENSE',
